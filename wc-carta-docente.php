@@ -4,7 +4,7 @@
  * Plugin URI: https://www.ilghera.com/product/wc-carta-docente/
  * Description: Abilita in WooCommerce il pagamento con Carta del Docente prevista dallo stato Italiano. 
  * Author: ilGhera
- * Version: 0.9.1
+ * Version: 0.9.2
  * Author URI: https://ilghera.com 
  * Requires at least: 4.0
  * Tested up to: 4.9
@@ -25,7 +25,8 @@ function wccd_activation() {
 	define('WCCD_URI', plugin_dir_url(__FILE__));
 	define('WCCD_INCLUDES', WCCD_DIR . 'includes/');
 	define('WCCD_PRIVATE', WCCD_DIR . 'private/');
-	
+	define('WCCD_PRIVATE_URI', WCCD_URI . 'private/');
+
 	/*Requires*/
 	require WCCD_INCLUDES . 'class-wccd-teacher-gateway.php';
 	require WCCD_INCLUDES . 'class-wccd-soap-client.php';

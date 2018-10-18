@@ -1,5 +1,10 @@
 <?php
-
+/**
+ * Pagina opzioni e gestione certificati
+ * @author ilGhera
+ * @package wc-carta-docente/includes
+ * @version 0.9.2
+ */
 class wccd_admin {
 
 	public function __construct() {
@@ -123,7 +128,7 @@ class wccd_admin {
 	 */
 	public function get_go_premium() {
 		$output = '<span class="label label-warning premium">';
-			$output .= '<a href="https://www.ilghera.com/woocommerce-carta-docente-premium" target="_blank">Premium</a>';
+			$output .= '<a href="https://www.ilghera.com/product/woocommerce-carta-docente-premium" target="_blank">Premium</a>';
 		$output .= '</span>';
 
 		return $output;
@@ -143,8 +148,8 @@ class wccd_admin {
 
 		} catch(Exception $e) {
 
-            $notice = $e->detail->FaultVoucher->exceptionMessage;
-		    error_log('Error: ' . $notice);
+            $notice = isset($e->detail->FaultVoucher->exceptionMessage) ? $e->detail->FaultVoucher->exceptionMessage : $e->faultstring;
+		    error_log('Error wccd_cert_activation: ' . print_r($e, true));
 		    return $notice;
 
         } 
@@ -157,14 +162,16 @@ class wccd_admin {
 	public function wccd_settings() {
 
 		/*Recupero le opzioni salvate nel db*/
+		$passphrase = base64_decode(get_option('wccd-password'));
 		$categories = get_option('wccd-categories');
-		$tot_cats = count($categories);
+		$tot_cats = $categories ? count($categories) : 0;
 		$wccd_image = get_option('wccd-image');
 
 		echo '<div class="wrap">';
 	    	echo '<div class="wrap-left">';
 			    echo '<h1>WooCommerce Carta Docente - ' . esc_html(__('Impostazioni', 'wccd')) . '</h1>';
 
+				/*Tabs*/
 				echo '<div class="icon32 icon32-woocommerce-settings" id="icon-woocommerce"></div>';
 				echo '<h2 id="wccd-admin-menu" class="nav-tab-wrapper woo-nav-tab-wrapper">';
 					echo '<a href="#" data-link="wccd-certificate" class="nav-tab nav-tab-active" onclick="return false;">' . esc_html(__('Certificato', 'wccd')) . '</a>';
@@ -176,7 +183,7 @@ class wccd_admin {
 
 		    		/*Carica certificato .pem*/
 		    		echo '<h3>' . esc_html(__('Carica il tuo certificato', 'wccd')) . '</h3>';
-	    			echo '<p class="description">' . esc_html(__('Se sei già in posseso di un certificato non devi fare altro che caricarlo, nient\'altro.', 'wccd')) . '</p>';
+	    			echo '<p class="description">' . esc_html(__('Se sei già in posseso di un certificato non devi fare altro che caricarlo con relativa password, nient\'altro.', 'wccd')) . '</p>';
 
 				    echo '<form name="wccd-upload-certificate" class="wccd-upload-certificate one-of" method="post" enctype="multipart/form-data" action="">';
 				    	echo '<table class="form-table wccd-table">';
@@ -208,13 +215,24 @@ class wccd_admin {
 				    					}
 
 				    				} else {
+
 						    			echo '<input type="file" accept=".pem" name="wccd-certificate" class="wccd-certificate">';
 						    			echo '<p class="description">' . esc_html(__('Carica il certificato (.pem) necessario alla connessione con Carta del docente', 'wccd')) . '</p>';
 			
-								    	wp_nonce_field('wccd-upload-certificate', 'wccd-certificate-nonce');
-								    	echo '<input type="hidden" name="wccd-certificate-hidden" value="1">';
-								    	echo '<input type="submit" class="button-primary wccd-button" value="' . esc_html('Salva certificato', 'wccd') . '">';
 				    				}
+				    			echo '</td>';
+				    		echo '</tr>';
+
+				    		/*Password utilizzata per la creazione del certificato*/
+				    		echo '<tr>';
+				    			echo '<th scope="row">' . esc_html(__('Password', 'wc18')) . '</th>';
+				    			echo '<td>';
+			    					echo '<input type="password" name="wccd-password" placeholder="**********" value="' . $passphrase . '" required>';
+					    			echo '<p class="description">' . esc_html(__('La password utilizzata per la generazione del certificato', 'wccd')) . '</p>';	
+
+							    	wp_nonce_field('wccd-upload-certificate', 'wccd-certificate-nonce');
+							    	echo '<input type="hidden" name="wccd-certificate-hidden" value="1">';
+							    	echo '<input type="submit" class="button-primary wccd-button" value="' . esc_html('Salva certificato', 'wccd') . '">';
 				    			echo '</td>';
 				    		echo '</tr>';
 
@@ -341,7 +359,7 @@ class wccd_admin {
 				    					}
 
 						    		echo '</ul>';
-						    		echo '<input type="hidden" name="wccd-tot-cats" class="wccd-tot-cats" value="' . count($categories) . '">';
+						    		echo '<input type="hidden" name="wccd-tot-cats" class="wccd-tot-cats" value="' . ($categories ? count($categories) : '') . '">';
 					    			echo '<p class="description">' . esc_html(__('Seleziona le categorie di prodotti corrispondenti ai beni acquistabili.', 'wccd')) . '</p>';
 				    			echo '</td>';
 				    		echo '</tr>';
@@ -366,7 +384,7 @@ class wccd_admin {
 		    echo '</div>';
 
 	    	echo '<div class="wrap-right">';
-				echo '<iframe width="300" height="900" scrolling="no" src="http://www.ilghera.com/images/wccd-iframe.html"></iframe>';
+				echo '<iframe width="300" height="1300" scrolling="no" src="http://www.ilghera.com/images/wccd-iframe.html"></iframe>';
 			echo '</div>';
 			echo '<div class="clear"></div>';
 
@@ -407,6 +425,14 @@ class wccd_admin {
 					}					
 				}
 			}
+
+			/*Password*/
+            $wccd_password = isset($_POST['wccd-password']) ? sanitize_text_field($_POST['wccd-password']) : '';
+
+            /*Salvo passw nel db*/
+            if($wccd_password) {
+            	update_option('wccd-password', base64_encode($wccd_password));
+            }
 		}
 
 		if(isset($_POST['wccd-settings-hidden']) && wp_verify_nonce($_POST['wccd-settings-nonce'], 'wccd-save-settings')) {
