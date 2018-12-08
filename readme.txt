@@ -1,9 +1,9 @@
 === WooCommerce Carta Docente ===
 Contributors: ghera74
 Tags: Woocommerce, e-commerce, shop, orders, payment, payment gateway, payment method, 
-Version: 0.9.2
+Version: 0.9.3
 Requires at least: 4.0
-Tested up to: 4.9
+Tested up to: 5.0
 
 Abilita in WooCommerce il pagamento con Carta del Docente.
 
@@ -73,8 +73,14 @@ This plugin sends data to an external service, like the categories and the price
 
 == Changelog ==
 
+= 0.9.3 =
+Data di rilascio: 8 Novembre, 2018
+
+* Implementazione: Possibilità di abbinare differenti "beni" Carta del Docente alla stessa categoria WooCommeerce.
+* Implementazione: Aggiornata gamma "beni" disponibili.
+
 = 0.9.2 =
-Data di rilascio: 18 Ottobre, 2018
+Data di rilascio: 27 Agosto, 2018
 
 * Correzione bug: Richiesta password utilizzata per creare il certificato caricato dall'utente.
 

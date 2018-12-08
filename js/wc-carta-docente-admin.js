@@ -2,7 +2,7 @@
  * WC Carta Docente - Admin js
  * @author ilGhera
  * @package wc-carta-docente/js
- * @version 0.9.2
+ * @version 0.9.3
  */
 
 /**
@@ -35,7 +35,7 @@ delete_certificate();
  */
 var add_cat = function() {
 	jQuery(function($){
-		$('.add-cat-hover').on('click', function(){
+		$('.add-cat-hover.wccd').on('click', function(){
 			var number = $('.setup-cat').length + 1;
 			var limit = $('.wccd-field.beni:first option').size() -1;
 
@@ -43,12 +43,6 @@ var add_cat = function() {
 			var beni_values = [];
 			$('.wccd-field.beni').each(function(){
 				beni_values.push($(this).val());
-			})
-
-			/*Categorie già utilizzate da escludere*/
-			var cats_values = [];
-			$('.wccd-field.categories').each(function(){
-				cats_values.push($(this).val());
 			})
 
 			/*Se assegnate tutte le categorie visualizza messaggio*/
@@ -60,7 +54,6 @@ var add_cat = function() {
 					'action': 'add-cat',
 					'number': number,
 					'exclude-beni': beni_values.toString(),
-					'exclude-cats': cats_values.toString()
 				}
 				$.post(ajaxurl, data, function(response){
 					$(response).appendTo('.categories-container');
