@@ -3,7 +3,7 @@
  * Pagina opzioni e gestione certificati
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @version 0.9.3
+ * @version 1.0.0
  */
 class wccd_admin {
 
@@ -384,7 +384,7 @@ class wccd_admin {
 				    					}
 
 						    		echo '</ul>';
-						    		echo '<input type="hidden" name="wccd-tot-cats" class="wccd-tot-cats" value="' . ($categories ? count($categories) : '') . '">';
+						    		echo '<input type="hidden" name="wccd-tot-cats" class="wccd-tot-cats" value="' . ($categories ? count($categories) : 1) . '">';
 					    			echo '<p class="description">' . esc_html(__('Seleziona le categorie di prodotti corrispondenti ai beni acquistabili.', 'wccd')) . '</p>';
 				    			echo '</td>';
 				    		echo '</tr>';
@@ -405,10 +405,10 @@ class wccd_admin {
 				    	echo '<input type="submit" class="button-primary" value="' . esc_html('Salva impostazioni', 'wccd') . '">';
 				    echo '</form>';
 			    echo '</div>';
-
+	
 		    echo '</div>';
 
-	    	echo '<div class="wrap-right">';
+			echo '<div class="wrap-right">';
 				echo '<iframe width="300" height="1300" scrolling="no" src="http://www.ilghera.com/images/wccd-iframe.html"></iframe>';
 			echo '</div>';
 			echo '<div class="clear"></div>';
