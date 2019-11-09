@@ -3,7 +3,7 @@
  * Pagina opzioni e gestione certificati
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @version 1.0.1
+ * @version 1.0.2
  */
 class wccd_admin {
 
@@ -81,7 +81,7 @@ class wccd_admin {
 
 			/*L'elenco dei beni dei vari ambiti previsti dalla piattaforma*/
 			$beni_index = array(
-				'Libri e testi',
+				'Libri e testi (anche in formato digitale)',
 				'Hardware e software',
 				'Formazione e aggiornamento',
 				'Teatro',

@@ -3,7 +3,7 @@
  * Estende la classe WC_Payment_Gateway di WooCommerce aggiungendo il nuovo gateway "buono docente".
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @version 1.0.1
+ * @version 1.0.2
  */
 class WCCD_Teacher_Gateway extends WC_Payment_Gateway {
 
@@ -90,7 +90,9 @@ class WCCD_Teacher_Gateway extends WC_Payment_Gateway {
 
 		if ( $wccd_categories ) {
 	
-			$bene = strtolower(str_replace(' ', '-', $purchasable));
+			$purchasable = str_replace( '(', '', $purchasable );
+			$purchasable = str_replace( ')', '', $purchasable );
+			$bene        = strtolower( str_replace( ' ', '-', $purchasable ) );
 			
 			$output = array();
 
