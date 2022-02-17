@@ -1,9 +1,9 @@
 === WooCommerce Carta Docente ===
 Contributors: ghera74
 Tags: Woocommerce, e-commerce, shop, orders, payment, payment gateway, payment method, 
-Version: 1.0.3
+Version: 1.1.0
 Requires at least: 4.0
-Tested up to: 5.7
+Tested up to: 5.9
 
 Abilita in WooCommerce il pagamento con Carta del Docente.
 
@@ -46,6 +46,7 @@ This plugin sends data to an external service, like the categories and the price
 * Generazione richiesta certificato (.der) (Premium)
 * Generazione certificato (.pem) (Premium)
 
+https://youtu.be/CU00ZZBZplI
 
 == Installation ==
 
@@ -73,6 +74,12 @@ This plugin sends data to an external service, like the categories and the price
 
 == Changelog ==
 
+
+= 1.1.0 =
+Data di rilascio: 22 Maggio, 2021
+
+* Implementazione: (Premium) Opzione di conversione buono Carta del Docente in codice sconto applicato a carrello nel caso il valore del buono non sia inferiore al totale a carrello
+* Implementazione: Interfaccia migliorata. 
 
 = 1.0.3 =
 Data di rilascio: 10 Febbraio, 2020
