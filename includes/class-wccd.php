@@ -4,61 +4,65 @@
  *
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @since 1.2.0
+ * @since 1.3.0
  */
-class WCCD { 
 
-    /**
-     * The constructor
-     *
-     * @return void
-     */
-    public function __construct() {
+/**
+ * WCCD class
+ */
+class WCCD {
 
-        /* Filters */
-        add_filter( 'woocommerce_payment_gateways', array( $this, 'wccd_add_teacher_gateway_class' ) );
+	/**
+	 * The constructor
+	 *
+	 * @return void
+	 */
+	public function __construct() {
 
-    }
+		/* Filters */
+		add_filter( 'woocommerce_payment_gateways', array( $this, 'wccd_add_teacher_gateway_class' ) );
 
-
-    /**
-     * Restituisce i dati della sessione WC corrente
-     *
-     * @return array
-     */
-    public function get_session_data() {
-
-        $session = WC()->session;
-
-        if ( $session ) {
-
-            return $session->get_session_data();
-
-        }
-
-    }
+	}
 
 
-    /**
-     * Se presente un certificato, aggiunge il nuovo gateway a quelli disponibili in WooCommerce
-     *
-     * @param array $methods gateways disponibili 
-     *
-     * @return array
-     */
-    public function wccd_add_teacher_gateway_class( $methods ) {
-        
-        $sandbox   = get_option( 'wccd-sandbox' );
+	/**
+	 * Restituisce i dati della sessione WC corrente
+	 *
+	 * @return array
+	 */
+	public function get_session_data() {
 
-        if ( $sandbox || ( wccd_admin::get_the_file( '.pem' ) && get_option( 'wccd-cert-activation' ) ) ) {
+		$session = WC()->session;
 
-            $methods[] = 'WCCD_Teacher_Gateway'; 
+		if ( $session ) {
 
-        }
+			return $session->get_session_data();
 
-        return $methods;
+		}
 
-    }
+	}
+
+
+	/**
+	 * Se presente un certificato, aggiunge il nuovo gateway a quelli disponibili in WooCommerce
+	 *
+	 * @param array $methods gateways disponibili.
+	 *
+	 * @return array
+	 */
+	public function wccd_add_teacher_gateway_class( $methods ) {
+
+		$sandbox = get_option( 'wccd-sandbox' );
+
+		if ( $sandbox || ( wccd_admin::get_the_file( '.pem' ) && get_option( 'wccd-cert-activation' ) ) ) {
+
+			$methods[] = 'WCCD_Teacher_Gateway';
+
+		}
+
+		return $methods;
+
+	}
 
 }
 
