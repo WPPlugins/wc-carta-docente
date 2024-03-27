@@ -6,11 +6,11 @@
  * Author: ilGhera
  *
  * @package wc-carta-docente
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author URI: https://ilghera.com
  * Requires at least: 4.0
- * Tested up to: 6.2
- * WC tested up to: 7
+ * Tested up to: 6.4
+ * WC tested up to: 8
  * Text Domain: wccd
  * Domain Path: /languages
  */
@@ -54,15 +54,6 @@ function wccd_activation() {
 	 */
 	function wccd_load_scripts() {
 		wp_enqueue_style( 'wccd-style', WCCD_URI . 'css/wc-carta-docente.css', array(), WCCD_VERSION );
-		wp_enqueue_script( 'wccd-scripts', WCCD_URI . 'js/wc-carta-docente.js', array(), WCCD_VERSION, false );
-		wp_localize_script(
-			'wccd-scripts',
-			'wccdOptions',
-			array(
-				'ajaxURL'          => admin_url( 'admin-ajax.php' ),
-				'couponConversion' => get_option( 'wccd-coupon' ),
-			)
-		);
 	}
 
 	/**

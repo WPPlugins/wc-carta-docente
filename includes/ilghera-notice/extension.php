@@ -8,7 +8,7 @@
  */
 
 /* The extension */
-class WCCD_Notice extends Ilghera_Notice {
+class WC18_Notice extends Ilghera_Notice {
 
     /**
      * The construct
@@ -16,9 +16,9 @@ class WCCD_Notice extends Ilghera_Notice {
     public function __construct() {
 
         $this->products[] = array(
-            'name' => 'WooCommerce Carta Docente - Premium',
-            'slug' => 'woocommerce-carta-docente-premium',
-            'sign' => 'wccd',
+            'name' => 'WooCommerce 18app - Premium',
+            'slug' => 'woocommerce-18app-premium',
+            'sign' => 'wc18',
             'domain' => '',
         );
 
@@ -29,5 +29,5 @@ class WCCD_Notice extends Ilghera_Notice {
     }
 
 }
-new WCCD_Notice();
+new WC18_Notice();
 
