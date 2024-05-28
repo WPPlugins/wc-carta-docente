@@ -4,13 +4,68 @@
  *
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @since 1.3.0
+ *
+ * @since 1.4.0
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * WCCD_Soap_Client class
+ *
+ * @since 1.4.0
  */
 class WCCD_Soap_Client {
+
+	/**
+	 * Opzione sandbox
+	 *
+	 * @var bool
+	 */
+	public $sandbox;
+
+	/**
+	 * Il certificato .pem
+	 *
+	 * @var string
+	 */
+	public $local_cert;
+
+	/**
+	 * L'endpoint
+	 *
+	 * @var string
+	 */
+	public $location;
+
+	/**
+	 * La password legata al certificato
+	 *
+	 * @var string
+	 */
+	public $passphrase;
+
+	/**
+	 * Il file WSDL previsto da Carta del Docente
+	 *
+	 * @var string
+	 */
+	public $wsdl;
+
+	/**
+	 * Il buono Carta del Docente
+	 *
+	 * @var string
+	 */
+	public $codice_voucher;
+
+	/**
+	 * Il valore del buono
+	 *
+	 * @var float
+	 */
+	public $import;
+
 
 	/**
 	 * The constructor
@@ -132,3 +187,4 @@ class WCCD_Soap_Client {
 	}
 
 }
+

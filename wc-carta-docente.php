@@ -6,14 +6,16 @@
  * Author: ilGhera
  *
  * @package wc-carta-docente
- * Version: 1.3.1
+ * Version: 1.4.0
  * Author URI: https://ilghera.com
  * Requires at least: 4.0
- * Tested up to: 6.4
+ * Tested up to: 6.5
  * WC tested up to: 8
  * Text Domain: wccd
  * Domain Path: /languages
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Attivazione
@@ -30,7 +32,7 @@ function wccd_activation() {
 	define( 'WCCD_URI', plugin_dir_url( __FILE__ ) );
 	define( 'WCCD_INCLUDES', WCCD_DIR . 'includes/' );
 	define( 'WCCD_INCLUDES_URI', WCCD_URI . 'includes/' );
-	define( 'WCCD_VERSION', '1.3.0' );
+	define( 'WCCD_VERSION', '1.4.0' );
 
 	/*Main directory di upload*/
 	$wp_upload_dir = wp_upload_dir();
@@ -97,4 +99,16 @@ function wccd_activation() {
 	add_action( 'admin_enqueue_scripts', 'wccd_load_admin_scripts' );
 }
 add_action( 'plugins_loaded', 'wccd_activation', 100 );
+
+/**
+ * HPOS compatibility
+ */
+add_action(
+	'before_woocommerce_init',
+	function() {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
 

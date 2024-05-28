@@ -4,11 +4,16 @@
  *
  * @author ilGhera
  * @package wc-carta-docente/includes
- * @since 1.3.0
+ *
+ * @since 1.4.0
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * WCCD_Admin class
+ *
+ * @since 1.4.0
  */
 class WCCD_Admin {
 
@@ -515,16 +520,6 @@ class WCCD_Admin {
 							echo '</tr>';
 
 							echo '<tr>';
-								echo '<th scope="row">' . esc_html__( 'Conversione in coupon', 'wccd' ) . '</th>';
-								echo '<td>';
-									echo '<input type="checkbox" name="wccd-coupon" value="1" disabled>';
-									echo '<p class="description">' . wp_kses_post( __( 'Nel caso in cui il buono <i>Carta del Docente</i> inserito sia inferiore al totale a carrello, viene convertito in <i>Codice promozionale</i> ed applicato all\'ordine.', 'wccd' ) ) . '</p>';
-
-									echo wp_kses_post( $this->get_go_premium( true ) );
-								echo '</td>';
-							echo '</tr>';
-
-							echo '<tr>';
 								echo '<th scope="row">' . esc_html__( 'Utilizzo immagine', 'wccd' ) . '</th>';
 								echo '<td>';
 									echo '<input type="checkbox" name="wccd-image" value="1"' . ( 1 === intval( $wccd_image ) ? ' checked="checked"' : '' ) . '>';
@@ -547,6 +542,24 @@ class WCCD_Admin {
 								echo '<td>';
 										echo '<input type="checkbox" name="wccd-orders-on-hold" value="1" disabled>';
 									echo '<p class="description">' . wp_kses_post( __( 'I buoni Carta del Docente verranno validati con il completamento manuale degli ordini.', 'wccd' ) ) . '</p>';
+
+									echo wp_kses_post( $this->get_go_premium( true ) );
+								echo '</td>';
+							echo '<tr class="wccd-exclude-shipping">';
+								echo '<th scope="row">' . esc_html__( 'Spese di spedizione', 'wccd' ) . '</th>';
+								echo '<td>';
+										echo '<input type="checkbox" name="wccd-exclude-shipping" value="1" disabled>';
+									echo '<p class="description">' . wp_kses_post( __( 'Escludi le spese di spedizione dal pagamento con Carta del Docente.', 'wccd' ) ) . '</p>';
+
+									echo wp_kses_post( $this->get_go_premium( true ) );
+								echo '</td>';
+							echo '</tr>';
+
+							echo '<tr class="wccd-coupon">';
+								echo '<th scope="row">' . esc_html__( 'Conversione in coupon', 'wccd' ) . '</th>';
+								echo '<td>';
+									echo '<input type="checkbox" name="wccd-coupon" value="1" disabled>';
+									echo '<p class="description">' . wp_kses_post( __( 'Nel caso in cui il buono <i>Carta del Docente</i> inserito sia inferiore al totale a carrello, viene convertito in <i>Codice promozionale</i> ed applicato all\'ordine.', 'wccd' ) ) . '</p>';
 
 									echo wp_kses_post( $this->get_go_premium( true ) );
 								echo '</td>';
