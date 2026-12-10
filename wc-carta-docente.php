@@ -6,11 +6,11 @@
  * Author: ilGhera
  *
  * @package wc-carta-docente
- * Version: 1.5.11
- * Stable tag: 1.5.11
+ * Version: 1.5.12
+ * Stable tag: 1.5.12
  * Author URI: https://ilghera.com
  * Requires at least: 4.0
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * WC tested up to: 11.3.1
  * Text Domain: wccd
  * Domain Path: /languages
@@ -33,7 +33,7 @@ function wccd_activation() {
 	define( 'WCCD_URI', plugin_dir_url( __FILE__ ) );
 	define( 'WCCD_INCLUDES', WCCD_DIR . 'includes/' );
 	define( 'WCCD_INCLUDES_URI', WCCD_URI . 'includes/' );
-	define( 'WCCD_VERSION', '1.5.11' );
+	define( 'WCCD_VERSION', '1.5.12' );
 
 	/*Main directory di upload*/
 	$wp_upload_dir = wp_upload_dir();
